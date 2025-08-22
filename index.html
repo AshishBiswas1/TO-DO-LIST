@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Modern To‑Do</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar panel" aria-label="Sidebar">
+            <header>
+                <div class="brand">
+                    <div class="logo" aria-hidden="true"></div>
+                    <span>Modern To‑Do</span>
+                </div>
+                <div class="header-actions">
+                    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme"
+                        title="Toggle theme (T)">🌗</button>
+                </div>
+            </header>
+
+            <div class="group">
+                <h3>Filters</h3>
+                - Status
+                <div class="pill-switch" role="tablist" aria-label="Status filter">
+                    <button data-filter="all" class="active" role="tab" aria-selected="true">All</button>
+                    <button data-filter="active" role="tab">Active</button>
+                    <button data-filter="completed" role="tab">Completed</button>
+                </div>
+                - Search & refine
+                <div class="filters">
+                    <input id="search" class="search" type="search" placeholder="Search tasks ( / )"
+                        aria-label="Search tasks" />
+                    <select id="tagFilter" class="select" aria-label="Filter by tag">
+                        <option value="">All tags</option>
+                    </select>
+                    <select id="priorityFilter" class="select" aria-label="Filter by priority">
+                        <option value="">All priorities</option>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                    <button id="clearCompleted" class="btn" aria-label="Clear completed">Clear completed</button>
+                </div>
+            </div>
+
+            <div class="group">
+                <h3>Shortcuts</h3>
+                <div class="shortcuts">
+                    <div><span class="kbd">N</span> new task</div>
+                    <div><span class="kbd">Enter</span> add</div>
+                    <div><span class="kbd">E</span> edit task</div>
+                    <div><span class="kbd">Delete</span> remove selected</div>
+                    <div><span class="kbd">T</span> toggle theme</div>
+                    <div><span class="kbd">/</span> focus search</div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="main panel" aria-label="Main">
+            <div class="compose" role="region" aria-label="Compose task">
+                <div class="toolbar-grid">
+                    <input id="title" class="input" type="text" placeholder="Add a task..." aria-label="Task title" />
+                    <input id="due" class="input" type="date" aria-label="Due date" />
+                    <select id="priority" class="select" aria-label="Priority">
+                        <option value="">Priority</option>
+                        <option value="low">Low</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button id="add" class="btn primary" aria-label="Add task">Add</button>
+            </div>
+
+            <div class="toolbar" role="region" aria-label="Tags and bulk actions">
+                <input id="tags" class="input" placeholder="Tags (comma separated)"
+                    aria-label="Tags (comma separated)" />
+                <button id="bulkComplete" class="btn" aria-label="Mark selected complete">Complete selected</button>
+                <button id="bulkDelete" class="btn danger" aria-label="Delete selected">Delete selected</button>
+            </div>
+
+            <div id="list" class="list" role="list" aria-label="Task list"></div>
+
+            <div class="footer">
+                <div id="count">0 items</div>
+                <div id="today"></div>
+            </div>
+        </section>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <template id="task-tpl">
+        <div class="task" role="listitem" draggable="true" tabindex="0" aria-label="Task item">
+            <button class="check" aria-label="Toggle complete" title="Toggle complete"></button>
+            <div class="content">
+                <div class="title"><span class="text"></span></div>
+                <div class="meta"></div>
+                <details class="notes">
+                    <summary>Subtasks</summary>
+                    <div class="subs"></div>
+                    <div class="sub-compose">
+                        <input class="sub-input input" placeholder="Add subtask..." />
+                        <button class="sub-add btn">Add</button>
+                    </div>
+                </details>
+            </div>
+            <div class="actions">
+                <button class="action edit" title="Edit (E)">✏️</button>
+                <button class="action del" title="Delete">🗑️</button>
+                <button class="action grab" title="Drag to reorder">⠿</button>
+            </div>
+        </div>
+    </template>
+
+    <template id="sub-tpl">
+        <div class="sub-row">
+            <button class="check sub" aria-label="Toggle subtask"></button>
+            <input class="inline-edit" />
+            <button class="action del-sub" title="Delete subtask">🗑️</button>
+        </div>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

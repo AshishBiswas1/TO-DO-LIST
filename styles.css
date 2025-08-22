@@ -1,0 +1,201 @@
+:root {
+  --bg: #0b0c10;
+  --panel: #12141a;
+  --panel-2: #161922;
+  --text: #e6e8ee;
+  --muted: #aab1c6;
+  --brand: #6ae3ff;
+  --brand-2: #7f5af0;
+  --ok: #2bd576;
+  --warn: #ffcc66;
+  --danger: #ff6b6b;
+  --ring: 0 0 0 2px color-mix(in oklab, var(--brand) 60%, transparent);
+  --shadow: 0 8px 24px rgba(0,0,0,.3);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --gap: 12px;
+}
+[data-theme="light"] {
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --panel-2: #f2f4f8;
+  --text: #0a0b0f;
+  --muted: #556070;
+  --brand: #0072f5;
+  --brand-2: #6a5acd;
+  --ok: #12b886;
+  --warn: #ffa94d;
+  --danger: #e03131;
+  --shadow: 0 8px 28px rgba(10,11,15,.12);
+}
+* { box-sizing: border-box }
+html, body { height: 100% }
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 800px at 10% -10%, color-mix(in oklab, var(--brand-2) 18%, transparent), transparent),
+    radial-gradient(1000px 700px at 110% 10%, color-mix(in oklab, var(--brand) 18%, transparent), transparent),
+    var(--bg);
+  color: var(--text);
+  font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Apple Color Emoji", "Segoe UI Emoji";
+  letter-spacing: 0.2px;
+}
+.app {
+  max-width: 1100px;
+  margin: 28px auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+}
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr }
+  .sidebar { order: 2 }
+  .main { order: 1 }
+}
+.panel {
+  background: color-mix(in oklab, var(--panel) 94%, transparent);
+  backdrop-filter: saturate(1.2) blur(8px);
+  border: 1px solid color-mix(in oklab, var(--panel) 88%, transparent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel) 85%, transparent);
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 700; font-size: 18px; letter-spacing: .3px;
+}
+.logo {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: conic-gradient(from 220deg at 50% 50%, var(--brand), var(--brand-2), var(--brand));
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--brand) 28%, transparent);
+}
+.header-actions { display: flex; gap: 8px; align-items: center }
+
+.btn, .icon-btn, .chip {
+  border: 0; color: var(--text); background: var(--panel-2);
+  padding: 10px 12px; border-radius: var(--radius-sm);
+  display: inline-flex; align-items: center; gap: 8px;
+  cursor: pointer; transition: .2s ease;
+}
+.btn:hover, .icon-btn:hover, .chip:hover { filter: brightness(1.05) }
+.btn:focus-visible, .icon-btn:focus-visible { outline: none; box-shadow: var(--ring) }
+.icon-btn { width: 36px; height: 36px; justify-content: center; padding: 0 }
+.btn.primary {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--brand) 92%, white 0%), var(--brand-2));
+  color: white;
+}
+.btn.danger { background: color-mix(in oklab, var(--danger) 90%, black 6%); color: white }
+
+.toolbar {
+  display: flex; gap: 8px; padding: 12px;
+  border-bottom: 1px solid color-mix(in oklab, var(--panel) 85%, transparent);
+  flex-wrap: wrap;
+}
+.toolbar > * { flex: none }
+
+.input, .select, .search {
+  width: 100%; min-width: 0;
+  background: var(--panel-2);
+  border: 1px solid color-mix(in oklab, var(--panel) 78%, transparent);
+  color: var(--text); padding: 10px 12px; border-radius: var(--radius-sm);
+  outline: none; transition: .2s ease;
+}
+.input:focus, .select:focus, .search:focus { box-shadow: var(--ring); border-color: transparent }
+.toolbar-grid { display: grid; grid-template-columns: 1fr 140px 120px; gap: 8px; flex: 1 }
+@media (max-width: 700px) { .toolbar-grid { grid-template-columns: 1fr 1fr } }
+
+.sidebar { padding: 12px }
+.group { padding: 12px; display: grid; gap: 10px }
+.group h3 { margin: 0 0 2px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .8px }
+.filters { display: grid; gap: 8px; margin-top: 8px }
+.chip { font-size: 12px; background: var(--panel-2); color: var(--text) }
+.chip.active { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--brand) 60%, transparent) }
+
+.main { display: grid; grid-template-rows: auto auto 1fr; overflow: hidden }
+.compose { padding: 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; border-bottom: 1px solid color-mix(in oklab, var(--panel) 85%, transparent) }
+.compose .input { height: 42px }
+
+.list { padding: 6px 10px 14px; overflow: auto; max-height: calc(100dvh - 200px) }
+.empty { color: var(--muted); text-align: center; padding: 36px 8px; font-size: 14px }
+
+.task {
+  display: grid; grid-template-columns: 28px 1fr auto; gap: 10px;
+  align-items: center; padding: 10px; border-radius: var(--radius);
+  border: 1px solid color-mix(in oklab, var(--panel) 80%, transparent);
+  background: color-mix(in oklab, var(--panel) 94%, transparent);
+  margin: 10px 6px; transition: transform .15s ease, background .2s ease, border-color .2s ease, opacity .2s ease;
+}
+.task.dragging { opacity: 0.6; transform: scale(.995) }
+.task:hover { background: color-mix(in oklab, var(--panel) 98%, white 0%) }
+.task.completed { opacity: .65 }
+.task:focus { outline: none; box-shadow: var(--ring) }
+
+.check {
+  width: 20px; height: 20px; border-radius: 6px;
+  border: 2px solid color-mix(in oklab, var(--panel) 60%, var(--text) 20%);
+  display: grid; place-items: center; cursor: pointer; transition: .2s ease;
+}
+.check.done { background: var(--ok); border-color: var(--ok); color: white }
+
+.title { font-weight: 600; letter-spacing: .2px; display: flex; align-items: center; gap: 8px }
+.meta { display: flex; gap: 8px; color: var(--muted); font-size: 12px; margin-top: 4px; flex-wrap: wrap }
+.tag {
+  background: color-mix(in oklab, var(--brand) 20%, transparent);
+  color: color-mix(in oklab, var(--brand) 80%, var(--text) 20%);
+  padding: 2px 8px; border-radius: 999px; font-size: 12px;
+}
+.priority { padding: 2px 8px; border-radius: 999px; font-size: 12px; color: #1b1b1b; background: #ddd }
+.p-low { background: #b9f6ca }
+.p-medium { background: #ffe6a7 }
+.p-high { background: #ffadad }
+
+.actions { display: flex; gap: 6px }
+.action {
+  background: transparent; border: 0; color: var(--muted); cursor: pointer; padding: 6px;
+  border-radius: 8px; transition: .2s ease;
+}
+.action:hover { background: var(--panel-2); color: var(--text) }
+
+.inline-edit {
+  width: 100%; background: transparent; border: 0; color: var(--text);
+  font: inherit; outline: none; border-bottom: 1px dashed color-mix(in oklab, var(--panel) 60%, transparent);
+}
+
+.kbd {
+  font: 11px/1.8 ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  background: var(--panel-2); border: 1px solid color-mix(in oklab, var(--panel) 70%, transparent);
+  padding: 0 6px; border-radius: 6px; color: var(--muted);
+}
+.shortcuts { display: grid; gap: 6px; color: var(--muted) }
+
+.footer {
+  display: flex; justify-content: space-between; align-items: center; padding: 10px 14px;
+  border-top: 1px solid color-mix(in oklab, var(--panel) 85%, transparent); color: var(--muted); font-size: 12px;
+}
+
+.pill-switch { display: inline-flex; background: var(--panel-2); border-radius: 999px; padding: 4px; gap: 4px }
+.pill-switch button {
+  border: 0; background: transparent; color: var(--muted); padding: 6px 10px; border-radius: 999px; cursor: pointer;
+}
+.pill-switch button.active { background: white; color: #111 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0 }
+
+.toast {
+  position: fixed; right: 16px; bottom: 16px; background: var(--panel);
+  border: 1px solid color-mix(in oklab, var(--panel) 80%, transparent);
+  padding: 10px 12px; border-radius: 10px; box-shadow: var(--shadow); color: var(--text);
+  opacity: 0; transform: translateY(8px); transition: .25s ease; pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0) }
+
+.notes { margin-top: 6px }
+.notes summary { cursor: pointer; color: var(--muted); font-size: 12px }
+.subs { display: grid; gap: 6px; margin-top: 6px }
+.sub-row { display: flex; align-items: center; gap: 8px }
+.sub-compose { display: flex; gap: 6px; margin-top: 6px }
